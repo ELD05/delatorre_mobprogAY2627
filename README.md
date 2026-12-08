@@ -17,3 +17,7 @@ I added a new field in the newsfeed_card.dart widget and added a conditional exp
 Lab Activity 2: Discussion
 
 For this activity, I added a notifications screen to my app and created more posts. Instead of repeating the same design, I used lists to display 10 posts and 20 notifications. This made the app easier to update because I only needed to change the information in the list. I had a hard time changing the color pellete because the color format is different from the color hex from the link, and hard time to find pictures and how to have different pictures from different posts.
+
+Lab Activity 3: Discussion
+
+For this activity, I added a profile screen to my app and reused the widgets I already made. I renamed newsfeed_card to post_card and notification to custom_info, then used PostCard for the Posts tab and CustomInformation for the About tab, and made a CustomButton for the Follow and Message buttons. This saved time because I only needed to change the information I passed into each widget. I had a hard time with the red errors after renaming the files, the profile icon not opening the profile screen, and the asset image not showing because of a wrong file path and because I needed to fully restart the app.
