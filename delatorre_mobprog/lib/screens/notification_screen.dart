@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
@@ -11,11 +11,13 @@ class NotificationScreen extends StatefulWidget {
 }
 
 class _NotificationScreenState extends State<NotificationScreen> {
+  // imageUrl is optional: network link, asset path, or left out (person icon)
   final List<Map<String, String>> _notifications = [
     {
       'name': 'Ethan Dela Torre',
       'post': 'Kamusta',
       'description': 'liked your post.',
+      'imageUrl': 'https://picsum.photos/id/237/200/200', // network image
     },
     {
       'name': 'Charisse Baguio',
@@ -26,6 +28,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Maria Santos',
       'post': 'Weekend vibes',
       'description': 'shared your post.',
+      'imageUrl': 'https://picsum.photos/id/10/200/200',
     },
     {
       'name': 'Juan Dela Cruz',
@@ -36,16 +39,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Angela Reyes',
       'post': 'New profile photo',
       'description': 'liked your photo.',
+      'imageUrl': 'https://picsum.photos/id/64/200/200',
     },
     {
       'name': 'Mark Villanueva',
       'post': 'Lab Activity 2A',
       'description': 'commented on your post.',
+      'imageUrl': '', // empty value: person icon fallback
     },
     {
       'name': 'Bianca Lim',
       'post': 'Coffee run',
       'description': 'liked your post.',
+      'imageUrl': 'https://picsum.photos/id/42/200/200',
     },
     {
       'name': 'Carlo Mendoza',
@@ -56,6 +62,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Danica Cruz',
       'post': 'Sunset at the beach',
       'description': 'loved your photo.',
+      'imageUrl': 'https://picsum.photos/id/29/200/200',
     },
     {
       'name': 'Paolo Garcia',
@@ -124,10 +131,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final item = _notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
+            imageUrl: item['imageUrl'] ?? '',
           );
         },
       ),

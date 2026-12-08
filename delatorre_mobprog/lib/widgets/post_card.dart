@@ -3,23 +3,85 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
-  final bool hasImage;
-  final String? imageUrl;
+  final String imageUrl; // empty = no image
+  final String profileImageUrl; // empty = default person icon
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
-    this.numOfLikes = 0,
-    this.hasImage = false,
-    this.imageUrl, // new
     required this.date,
+    this.numOfLikes = 0,
+    this.imageUrl = '',
+    this.profileImageUrl = '',
   });
+
+  // Avatar: network image, asset image, or a person icon as fallback
+  Widget _buildAvatar(double radius) {
+    final fallback = CircleAvatar(
+      radius: radius,
+      backgroundColor: Colors.grey[300],
+      child: Icon(Icons.person, size: radius, color: Colors.grey[700]),
+    );
+
+    if (profileImageUrl.isEmpty) return fallback;
+
+    final size = radius * 2;
+    final image = profileImageUrl.startsWith('http')
+        ? Image.network(
+            profileImageUrl,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => fallback,
+          )
+        : Image.asset(
+            profileImageUrl,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => fallback,
+          );
+
+    return ClipOval(child: image);
+  }
+
+  // Post image: network image, asset image, or nothing if empty
+  Widget _buildPostImage() {
+    if (imageUrl.isEmpty) {
+      return SizedBox(height: ScreenUtil().setHeight(1));
+    }
+
+    final fallback = Container(
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      color: Colors.grey[300],
+      child: Icon(Icons.broken_image, color: Colors.grey[600]),
+    );
+
+    if (imageUrl.startsWith('http')) {
+      return Image.network(
+        imageUrl,
+        width: double.infinity,
+        height: ScreenUtil().setHeight(200),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
+
+    return Image.asset(
+      imageUrl,
+      width: double.infinity,
+      height: ScreenUtil().setHeight(200),
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => fallback,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,12 +95,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: ScreenUtil().setWidth(20),
-                  backgroundImage: const NetworkImage(
-                    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-                  ),
-                ),
+                _buildAvatar(ScreenUtil().setWidth(20)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,15 +137,7 @@ class NewsFeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? Image.network(
-                    imageUrl ??
-                        'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                    width: double.infinity,
-                    height: ScreenUtil().setHeight(200),
-                    fit: BoxFit.cover,
-                  )
-                : SizedBox(height: ScreenUtil().setHeight(1)),
+            _buildPostImage(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -111,12 +160,7 @@ class NewsFeedCard extends StatelessWidget {
             ),
             Row(
               children: [
-                CircleAvatar(
-                  radius: ScreenUtil().setWidth(14),
-                  backgroundImage: const NetworkImage(
-                    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-                  ),
-                ),
+                _buildAvatar(ScreenUtil().setWidth(14)),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
+
+  static const String _owl =
+      'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg';
 
   static const List<Map<String, dynamic>> _posts = [
     {
@@ -10,74 +13,74 @@ class NewsFeedScreen extends StatelessWidget {
       'postContent': 'Kamusta',
       'date': 'October 11',
       'numOfLikes': 100,
-      'hasImage': false,
+      // no images: shows the person icon and no post image
     },
     {
       'userName': 'Charisse Baguio',
       'postContent': 'Cool Owl on the tree.',
       'date': 'December 2',
       'numOfLikes': 200,
-      'hasImage': true,
+      'imageUrl':
+          'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Maria Santos',
       'postContent': 'Weekend vibes with the squad!',
       'date': 'November 3',
       'numOfLikes': 87,
-      'hasImage': true,
       'imageUrl': 'https://picsum.photos/id/10/600/400',
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Juan Dela Cruz',
       'postContent': 'Study session tonight, who is in?',
       'date': 'November 5',
       'numOfLikes': 45,
-      'hasImage': false,
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Angela Reyes',
       'postContent': 'who dis?',
       'date': 'November 8',
       'numOfLikes': 312,
-      'hasImage': true,
       'imageUrl': 'https://picsum.photos/id/64/600/400',
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Mark Villanueva',
       'postContent': 'Finally finished Lab Activity 2A.',
       'date': 'November 12',
       'numOfLikes': 64,
-      'hasImage': false,
     },
     {
       'userName': 'Bianca Lim',
       'postContent': 'Coffee run before class.',
       'date': 'November 15',
       'numOfLikes': 120,
-      'hasImage': true,
       'imageUrl': 'https://picsum.photos/id/42/600/400',
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Carlo Mendoza',
       'postContent': 'Flutter is actually fun once it works.',
       'date': 'November 18',
       'numOfLikes': 230,
-      'hasImage': false,
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Danica Cruz',
-      'postContent': 'Sunset at the beach today.',
+      'postContent': 'Berserk peek anime',
       'date': 'November 21',
       'numOfLikes': 405,
-      'hasImage': true,
-      'imageUrl': 'https://picsum.photos/id/29/600/400',
+      'imageUrl': 'assets/images/guts.jpg',
+      'profileImageUrl': _owl,
     },
     {
       'userName': 'Paolo Garcia',
       'postContent': 'Exam week survival mode: ON.',
       'date': 'November 24',
       'numOfLikes': 150,
-      'hasImage': false,
     },
   ];
 
@@ -87,13 +90,13 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post['userName'] as String,
           postContent: post['postContent'] as String,
           date: post['date'] as String,
           numOfLikes: post['numOfLikes'] as int,
-          hasImage: post['hasImage'] as bool,
-          imageUrl: post['imageUrl'] as String?,
+          imageUrl: post['imageUrl'] as String? ?? '',
+          profileImageUrl: post['profileImageUrl'] as String? ?? '',
         );
       },
     );

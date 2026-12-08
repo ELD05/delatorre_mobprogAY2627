@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,8 +15,10 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   static const String appName = 'Pisbok';
+  // Placeholder: we'll change this to your final name later
+  static const String profileName = 'Ethan Dela Torre';
 
-  final List<String> _titles = [appName, 'Notifications'];
+  final List<String> _titles = [appName, 'Notifications', profileName];
 
   int _selectedIndex = 0;
   int _currentPage = 0; // which page is actually showing
@@ -30,13 +33,17 @@ class _HomeScreenState extends State<HomeScreen> {
         title: CustomText(
           text: _titles[_currentPage],
           fontSize: ScreenUtil().setSp(25),
-          color: _currentPage == 0 ? FB_PRIMARY : Colors.black,
+          color: _currentPage == 1 ? Colors.black : FB_PRIMARY,
           fontFamily: 'Klavika',
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen()],
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
         onPageChanged: (page) {
           setState(() {
             _currentPage = page;
@@ -67,7 +74,6 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _selectedIndex = value;
     });
-    if (value == 2) return;
     _pageController.jumpToPage(value);
   }
 }
