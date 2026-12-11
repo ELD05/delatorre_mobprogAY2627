@@ -21,3 +21,7 @@ For this activity, I added a notifications screen to my app and created more pos
 Lab Activity 3: Discussion
 
 For this activity, I added a profile screen to my app and reused the widgets I already made. I renamed newsfeed_card to post_card and notification to custom_info, then used PostCard for the Posts tab and CustomInformation for the About tab, and made a CustomButton for the Follow and Message buttons. This saved time because I only needed to change the information I passed into each widget. I had a hard time with the red errors after renaming the files, the profile icon not opening the profile screen, and the asset image not showing because of a wrong file path and because I needed to fully restart the app.
+
+Lab Activity 4: Discussion
+
+For this activity, I added a detail screen that shows a full post. I made the PostCard and the notifications clickable, so tapping them opens the detail screen with the post's picture, name, date, and caption. I also changed the notification icon to show an image, or a person icon if there is no image, and made the like button on the detail screen add one to the number each time it is pressed. I reused the same widgets instead of making new ones, so I only had to change the information I passed in. The experience was smooth, but I had a hard time with the images and the profile pictures. I had to separate the profile picture from the post picture, and some images did not show because of the wrong links or paths.
