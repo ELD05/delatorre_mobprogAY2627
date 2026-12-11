@@ -16,7 +16,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  // Enhancement 1 and 2: my name, followers, and following
   static const String _name = 'Ethan Dela Torre';
   static const String _followers = '250';
   static const String _following = '120';
@@ -25,7 +24,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg';
   static const String _coverImage = 'https://picsum.photos/id/1018/800/400';
 
-  // Enhancement 5: photos shown in the grid
   static const List<String> _photoUrls = [
     'https://picsum.photos/id/237/400/400',
     'https://picsum.photos/id/1025/400/400',
@@ -45,7 +43,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Cover photo and profile picture
               Stack(
                 clipBehavior: Clip.none,
                 children: [
@@ -89,7 +86,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: ScreenUtil().setHeight(55)),
 
-              // Name, followers, following, and buttons
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: ScreenUtil().setWidth(20),
@@ -158,7 +154,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               SizedBox(height: ScreenUtil().setHeight(10)),
 
-              // Tabs
               TabBar(
                 indicatorColor: FB_DARK_PRIMARY,
                 tabs: [
@@ -196,7 +191,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Enhancement 3: wall posts reuse PostCard
   Widget _posts() {
     return Column(
       children: [
@@ -227,7 +221,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  // Enhancement 4: About tab
   Widget _about() {
     return Column(
       children: [
@@ -236,13 +229,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Crasty Krab',
           description: 'Current job',
           postLabel: '',
-          imageUrl: 'https://picsum.photos/id/1062/200/200',
+          atProfile: true,
+          profileImageUrl: 'https://picsum.photos/id/1062/200/200',
         ),
         CustomInformation(
           name: 'Studies at',
           post: 'National University - Manila',
           description: 'NU-Manila',
           postLabel: '',
+          atProfile: true,
           icon: Icon(Icons.school, size: ScreenUtil().setSp(35)),
         ),
         CustomInformation(
@@ -250,6 +245,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Antipolo',
           description: 'Hometown',
           postLabel: '',
+          atProfile: true,
           icon: Icon(Icons.home, size: ScreenUtil().setSp(35)),
         ),
         CustomInformation(
@@ -257,13 +253,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Unknown',
           description: 'Not specified',
           postLabel: '',
+          atProfile: true,
           icon: Icon(Icons.favorite, size: ScreenUtil().setSp(35)),
         ),
       ],
     );
   }
 
-  // Enhancement 5: Photos tab using GridView
   Widget _photos() {
     return GridView.count(
       primary: false,
